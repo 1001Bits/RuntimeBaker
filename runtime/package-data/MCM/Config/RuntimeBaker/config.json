@@ -1,0 +1,78 @@
+{
+  "modName": "RuntimeBaker",
+  "displayName": "Runtime Baker",
+  "minMcmVersion": 1,
+  "content": [
+    {
+      "text": "Changes apply after you restart the game.",
+      "type": "text"
+    },
+    {
+      "text": "Repairs",
+      "type": "section"
+    },
+    {
+      "id": "bPipeline:Pipeline",
+      "text": "Enable Runtime Precombines",
+      "type": "switcher",
+      "help": "Finds precombines that your mods broke and rebuilds them in the background, so those places run smoothly and show the right objects. Off: nothing is repaired, and runtime previs and settlement merging stay off too. Applies after you restart the game.",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bBakePrevis:Pipeline",
+      "text": "Enable Runtime Previs",
+      "type": "switcher",
+      "help": "Bakes new previs for the places whose precombines are rebuilt, so the game keeps hiding what you cannot see there. Off: previs is switched off around those places instead, which shows everything but runs slower. Settlement merging needs it. Applies after you restart the game.",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bSettlements:Features",
+      "text": "Merge settlement builds",
+      "type": "switcher",
+      "help": "Draws what you build in settlements as merged pieces, baked in the background, so large settlements run faster (needs Enable Runtime Precombines and Enable Runtime Previs). Applies after you restart the game.",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "id": "bReenableGamePrecombines:Features",
+      "text": "Turn precombines and previs back on",
+      "type": "switcher",
+      "help": "When an INI turns precombines or previs off (bUseCombinedObjects=0 or bUsePreCulledObjects=0, for example a scrap mod's INI option), turns them back on, so the game uses them and Runtime Baker can repair them. Applies after you restart the game.",
+      "valueOptions": {
+        "sourceType": "ModSettingBool"
+      }
+    },
+    {
+      "text": "Cache",
+      "type": "section"
+    },
+    {
+      "id": "iCacheLocation:Cache",
+      "text": "Cache location",
+      "type": "dropdown",
+      "help": "Where the files Runtime Baker builds are kept: a Runtime Baker Cache folder in the game's folder (outside Data), your local app data folder, or the custom folder below. A new location starts empty and fills again in the background; applies after you restart the game.",
+      "valueOptions": {
+        "options": [
+          "Beside the game",
+          "Local app data",
+          "Custom folder"
+        ],
+        "sourceType": "ModSettingInt"
+      }
+    },
+    {
+      "id": "sCacheFolder:Cache",
+      "text": "Custom folder",
+      "type": "textinput",
+      "help": "The full path to use when Cache location is Custom folder, for example D:\\Runtime Baker Cache or %MO2%\\Runtime Baker Cache, not inside the game's Data folder. %MO2% (your Mod Organizer 2 instance), %VORTEX% (Vortex's staging folder) and environment variables are allowed. Applies after you restart the game.",
+      "valueOptions": {
+        "sourceType": "ModSettingString"
+      }
+    }
+  ]
+}
